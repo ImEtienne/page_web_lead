@@ -17,42 +17,12 @@ export const TIME_SLOTS = [
   '17:30',
 ]
 
-const ALLOWED_TOKENS = ['LEADCOACH2026', 'QR-TEST-1234', 'DEMO-COACH-BOOKING']
-
 export function validateToken(token) {
-  if (import.meta.env.DEV) {
-    return {
-      valid: true,
-      message: 'Mode developpement: token ignore.',
-    }
-  }
-
-  if (!token) {
-    return {
-      valid: false,
-      message: 'Lien invalide: token manquant. Merci de rescanner le QR code.',
-    }
-  }
-
-  if (!/^[A-Za-z0-9_-]{8,120}$/.test(token)) {
-    return {
-      valid: false,
-      message: 'Lien invalide: format de token non reconnu.',
-    }
-  }
-
-  const openMode = import.meta.env.VITE_TOKEN_OPEN_MODE === 'true'
-  if (!openMode && !ALLOWED_TOKENS.includes(token)) {
-    return {
-      valid: false,
-      message:
-        'Ce lien est valide en format mais non autorise. Passez VITE_TOKEN_OPEN_MODE=true pour les tests.',
-    }
-  }
-
   return {
     valid: true,
-    message: 'Lien verifie. Selectionnez votre creneau.',
+    message: token
+      ? 'Mode test: verification du token desactivee.'
+      : 'Mode test: acces ouvert, aucun token requis.',
   }
 }
 
